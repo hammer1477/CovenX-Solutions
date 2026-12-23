@@ -221,7 +221,8 @@ if (finePointer && !reducedMotion) {
 
 // ── tech sphere: tags on a Fibonacci sphere, drag to spin ─────────────
 const TECH = ["TypeScript", "JavaScript", "Node.js", "Next.js", "React", "Three.js", "WebGL", "PostgreSQL", "pgvector", "Supabase",
-  "Vercel", "Gemini", "Groq", "LLMs", "RAG", "Embeddings", "Tailwind", "Express", "REST APIs", "Webhooks", "i18n · RTL", "Playwright", "Vite", "CSS 3D"];
+  "Vercel", "Gemini", "Groq", "LLMs", "RAG", "Embeddings", "Tailwind", "Express", "REST APIs", "Webhooks", "i18n · RTL", "Playwright", "Vite", "CSS 3D",
+  "Stripe", "shadcn/ui", "Neon", "Sharp", "Satori", "OpenAI SDK", "Git & GitHub", "ESLint", "Turbopack", "PGlite", "PDF extraction", "Web crawling", "Electron", "Tauri"];
 const sphere = $("#sphere");
 if (sphere) {
   sphere.innerHTML = TECH.map((t) => `<span class="tag">${esc(t)}</span>`).join("");
@@ -243,7 +244,7 @@ if (sphere) {
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(wrap);
   function render() {
     if (visible) {
-      const R = Math.min(wrap.clientWidth, 460) * 0.42;
+      const cw = wrap.clientWidth, R = cw < 560 ? cw * 0.32 : Math.min(cw, 540) * 0.45;
       if (!reducedMotion || dragging) { ax += vx; ay += vy; }
       if (!dragging) { vx += (0.0015 - vx) * 0.02; vy += (0.004 - vy) * 0.02; }
       const cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(ay), sy = Math.sin(ay);
@@ -266,7 +267,7 @@ if (sphere) {
 
 // ── "Whatever you need": rotating word (the 3D object morphs with it) ──
 const WORDS = ["AI agent", "mobile app", "booking system", "online store", "CRM", "marketplace",
-  "owner dashboard", "WhatsApp bot", "3D configurator", "customer portal", "automation", "website"];
+  "owner dashboard", "desktop app", "WhatsApp bot", "ERP system", "3D configurator", "POS system", "customer portal", "automation", "website"];
 const rotWord = $("#rotWord");
 if (rotWord) {
   let wi = 0;
