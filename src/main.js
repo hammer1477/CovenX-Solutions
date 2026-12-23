@@ -9,10 +9,23 @@ const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // ── 3D hero (loaded on its own so the page is interactive immediately) ──
-let scene = null;
+let scene = null, world = null, views = null;
 import("./scene.js").then(({ startScene }) => {
   scene = startScene($("#scene"), { reducedMotion });
   if (scene) $("#hero").classList.add("has-3d");
+});
+// the morphing background field + in-section 3D objects load right after
+const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1200 }) : setTimeout(f, 300));
+idle(() => {
+  import("./world.js").then(({ startWorld }) => {
+    const sections = ["stats", "services", "work", "anything", "process", "stack", "contact"].map((id) => document.getElementById(id)).filter(Boolean);
+    world = startWorld($("#world"), { reducedMotion, sections });
+    if (world) root.classList.add("has-world");
+  });
+  import("./views.js").then(({ startViews }) => {
+    views = startViews($("#views"), { reducedMotion });
+    if (views) root.classList.add("has-views");
+  });
 });
 
 // ── theme ─────────────────────────────────────────────────────────────
@@ -24,6 +37,8 @@ function setTheme(t, save = true) {
   meta.setAttribute("content", meta.dataset[t]);
   $("#themeBtn").setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
   scene?.setTheme(t);
+  world?.setTheme(t);
+  views?.setTheme(t);
   setTimeout(() => root.classList.remove("theme-switching"), 400);
 }
 $("#themeBtn").addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
@@ -56,7 +71,7 @@ const activeIO = new IntersectionObserver((entries) => {
     $$("a", navLinks).forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
   });
 }, { rootMargin: "-45% 0px -50% 0px" });
-["services", "work", "process", "stack", "contact"].forEach((id) => {
+["services", "work", "anything", "process", "stack", "contact"].forEach((id) => {
   const el = document.getElementById(id);
   if (el) activeIO.observe(el);
 });
@@ -86,7 +101,7 @@ function projectVisual(p) {
 
 $("#projects").innerHTML = PROJECTS.map((p, i) => `
   <article class="project reveal ${i % 2 ? "flip" : ""}" style="--a1:${p.accent[0]};--a2:${p.accent[1]}">
-    <div class="project-visual tilt" data-tilt data-tilt-max="7">${projectVisual(p)}<div class="tile-glow"></div></div>
+    <div class="project-visual tilt" data-tilt data-tilt-max="7">${projectVisual(p)}<div class="tile-glow"></div><div class="p3d" data-3d="${esc(p.id)}" aria-hidden="true"></div></div>
     <div class="project-info">
       <p class="project-type"><span class="num">0${i + 1}</span>${esc(p.type)}</p>
       <h3>${esc(p.name)}</h3>
@@ -246,6 +261,48 @@ if (sphere) {
     requestAnimationFrame(render);
   }
   render();
+}
+
+
+// ── "Whatever you need": rotating word (the 3D object morphs with it) ──
+const WORDS = ["AI agent", "mobile app", "booking system", "online store", "CRM", "marketplace",
+  "owner dashboard", "WhatsApp bot", "3D configurator", "customer portal", "automation", "website"];
+const rotWord = $("#rotWord");
+if (rotWord) {
+  let wi = 0;
+  const next = () => {
+    wi = (wi + 1) % WORDS.length;
+    rotWord.classList.add("out");
+    setTimeout(() => {
+      rotWord.textContent = WORDS[wi];
+      rotWord.classList.remove("out");
+      rotWord.classList.add("in");
+      requestAnimationFrame(() => requestAnimationFrame(() => rotWord.classList.remove("in")));
+    }, 280);
+    window.dispatchEvent(new CustomEvent("covenx:word", { detail: wi }));
+  };
+  if (!reducedMotion) setInterval(() => { if (!document.hidden) next(); }, 2400);
+}
+
+// ── idea box: sends the visitor's idea by email or WhatsApp ───────────
+const ideaForm = $("#ideaForm");
+if (ideaForm) {
+  ideaForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = $("#ideaInput");
+    const idea = input.value.trim();
+    if (!idea) {
+      input.focus();
+      ideaForm.classList.remove("shake"); void ideaForm.offsetWidth; ideaForm.classList.add("shake");
+      return;
+    }
+    const msg = `Hi CovenX! I'd like to build: ${idea}`;
+    if (e.submitter?.dataset.via === "whatsapp") {
+      window.open(`https://wa.me/201558044619?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    } else {
+      location.href = `mailto:nadimnassar98@gmail.com?subject=${encodeURIComponent("New idea for CovenX")}&body=${encodeURIComponent(msg)}`;
+    }
+  });
 }
 
 // ── misc ──────────────────────────────────────────────────────────────

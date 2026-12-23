@@ -162,8 +162,10 @@ export function startScene(canvas, { reducedMotion = false } = {}) {
     mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
     mouse.ty = (e.clientY / window.innerHeight) * 2 - 1;
     if (dragging) {
-      velY += (e.clientX - lastX) * 0.0035;
-      velX += (e.clientY - lastY) * 0.0025;
+      // follow the hand gently: blend toward the drag speed instead of piling it up
+      const cap = (v) => Math.max(-0.06, Math.min(0.06, v));
+      velY = cap(velY * 0.6 + (e.clientX - lastX) * 0.0011);
+      velX = cap(velX * 0.6 + (e.clientY - lastY) * 0.0008);
       lastX = e.clientX; lastY = e.clientY;
     }
   };
@@ -212,17 +214,17 @@ export function startScene(canvas, { reducedMotion = false } = {}) {
     if (!visible) return;
     const dt = Math.min(clock.getDelta() || 0.016, 0.05);
     const t = clock.elapsedTime;
-    mouse.x += (mouse.tx - mouse.x) * 0.05;
-    mouse.y += (mouse.ty - mouse.y) * 0.05;
+    mouse.x += (mouse.tx - mouse.x) * 0.035;
+    mouse.y += (mouse.ty - mouse.y) * 0.035;
 
     // drag momentum + gentle idle rotation
     spin.rotation.y += velY + (reducedMotion ? 0 : 0.0025);
     spin.rotation.x += velX;
     spin.rotation.x *= 0.96; // spring back upright
-    velY *= 0.94; velX *= 0.9;
+    velY *= 0.92; velX *= 0.88;
 
-    mark.rotation.y = mouse.x * 0.45;
-    mark.rotation.x = mouse.y * 0.3;
+    mark.rotation.y = mouse.x * 0.3;
+    mark.rotation.x = mouse.y * 0.2;
     mark.position.y = Math.sin(t * 1.1) * 0.12;
     pulse *= 0.92;
     const s = 0.92 * (1 + pulse * 0.08);

@@ -22,6 +22,8 @@
   </script>
 </head>
 <body>
+  <canvas id="world" aria-hidden="true"></canvas>
+  <canvas id="views" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span id="progress"></span></div>
   <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
@@ -36,6 +38,7 @@
       <nav class="nav-links" id="navLinks" aria-label="Main">
         <a href="#services">Services</a>
         <a href="#work">Work</a>
+        <a href="#anything">Solutions</a>
         <a href="#process">Process</a>
         <a href="#stack">Stack</a>
         <a href="#contact" class="nav-cta-m">Start a project</a>
@@ -65,7 +68,7 @@
           <span class="line"><span class="w">software</span> <span class="w">that</span> <span class="w">feels</span></span>
           <span class="line"><span class="w">like</span> <span class="w">the</span> <span class="w grad">future.</span></span>
         </h1>
-        <p class="hero-sub reveal">CovenX Solutions designs and builds AI products, SaaS platforms and immersive 3D web experiences. From the first idea to a live product, end to end.</p>
+        <p class="hero-sub reveal">CovenX Solutions designs and builds AI products, SaaS platforms, apps and immersive 3D experiences. Whatever you need, we can make it, from the first idea to a live product.</p>
         <div class="hero-ctas reveal">
           <a class="btn btn-primary btn-lg magnetic" href="#work"><span>Explore our work</span>
             <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -89,7 +92,7 @@
     </div>
 
     <!-- ── Stats ────────────────────────────────────────────────────── -->
-    <section class="stats wrap">
+    <section class="stats wrap" id="stats">
       <div class="stat reveal"><b data-count="3">0</b><span>live products shipped</span></div>
       <div class="stat reveal"><b data-count="2">0</b><span>languages by default: English &amp; Arabic</span></div>
       <div class="stat reveal"><b data-count="24" data-suffix="/7">0</b><span>AI that answers while you sleep</span></div>
@@ -110,7 +113,7 @@
           <h3>AI &amp; LLM products</h3>
           <p>Assistants that learn from your website and documents, answer in your customers' language, and know when to hand over to a human. Retrieval, embeddings and prompt engineering done properly.</p>
           <div class="chips"><span>RAG</span><span>Embeddings</span><span>Gemini</span><span>Groq</span></div>
-          <div class="orb" aria-hidden="true"></div>
+          <div class="orb" data-3d="blob" aria-hidden="true"></div>
         </article>
         <article class="tile tilt reveal" data-tilt>
           <div class="tile-glow"></div>
@@ -158,6 +161,72 @@
       </div>
     </section>
 
+
+    <!-- ── Anything: whatever you need, we can make ───────────────────── -->
+    <section class="section anything" id="anything">
+      <div class="wrap">
+        <div class="any-top">
+          <div class="any-copy">
+            <p class="kicker reveal">No limits</p>
+            <h2 class="reveal">Whatever you need, <span class="grad">we can make.</span></h2>
+            <p class="any-rotator reveal" aria-live="polite">Your next <span class="rot-wrap"><span class="rot" id="rotWord">AI agent</span></span></p>
+            <p class="sec-sub reveal">If your business runs on it, we can build it: from a smart assistant to a full platform. Tell us the idea in one line and we'll come back with how we'd make it real.</p>
+            <form class="idea reveal" id="ideaForm" autocomplete="off">
+              <label class="sr-only" for="ideaInput">Describe your idea</label>
+              <input id="ideaInput" name="idea" type="text" maxlength="400" placeholder="e.g. a booking app for my clinic, with WhatsApp reminders">
+              <div class="idea-btns">
+                <button class="btn btn-primary magnetic" type="submit" data-via="email"><span>Let's build it</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                <button class="btn btn-ghost magnetic" type="submit" data-via="whatsapp"><span>Send on WhatsApp</span></button>
+              </div>
+            </form>
+          </div>
+          <div class="any-stage reveal">
+            <div class="any-3d" data-3d="anything" aria-hidden="true"></div>
+            <div class="any-ring" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="sol-grid">
+          <article class="sol tilt reveal" data-tilt data-tilt-max="8">
+            <div class="tile-glow"></div>
+            <span class="sol-ico"><svg viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M9 13v2M15 13v2"/></svg></span>
+            <h3>AI that works for you</h3>
+            <ul><li>Chatbots &amp; assistants</li><li>AI agents</li><li>Document &amp; PDF analysis</li><li>Voice &amp; WhatsApp bots</li><li>Content generation</li><li>Smart search</li></ul>
+          </article>
+          <article class="sol tilt reveal" data-tilt data-tilt-max="8">
+            <div class="tile-glow"></div>
+            <span class="sol-ico"><svg viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span>
+            <h3>Websites &amp; apps</h3>
+            <ul><li>Company websites</li><li>Web apps</li><li>Mobile apps (iOS &amp; Android)</li><li>Customer portals</li><li>Landing pages</li><li>Bilingual EN / AR</li></ul>
+          </article>
+          <article class="sol tilt reveal" data-tilt data-tilt-max="8">
+            <div class="tile-glow"></div>
+            <span class="sol-ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>
+            <h3>Run your business</h3>
+            <ul><li>CRM &amp; sales pipelines</li><li>Booking &amp; scheduling</li><li>Inventory &amp; POS</li><li>HR &amp; staff tools</li><li>Invoicing</li><li>Owner dashboards</li></ul>
+          </article>
+          <article class="sol tilt reveal" data-tilt data-tilt-max="8">
+            <div class="tile-glow"></div>
+            <span class="sol-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></span>
+            <h3>Sell online</h3>
+            <ul><li>Online stores</li><li>Marketplaces</li><li>Subscriptions</li><li>Payments &amp; checkout</li><li>Order management</li><li>Delivery tracking</li></ul>
+          </article>
+          <article class="sol tilt reveal" data-tilt data-tilt-max="8">
+            <div class="tile-glow"></div>
+            <span class="sol-ico"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+            <h3>Automate the boring</h3>
+            <ul><li>Workflow automation</li><li>Integrations &amp; APIs</li><li>Email &amp; WhatsApp flows</li><li>Reports on autopilot</li><li>Data sync</li><li>Webhooks</li></ul>
+          </article>
+          <article class="sol tilt reveal" data-tilt data-tilt-max="8">
+            <div class="tile-glow"></div>
+            <span class="sol-ico"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></span>
+            <h3>Stand out in 3D</h3>
+            <ul><li>3D product viewers</li><li>Configurators</li><li>Interactive brand sites</li><li>Virtual showrooms</li><li>Motion &amp; animation</li><li>WebGL experiences</li></ul>
+          </article>
+        </div>
+        <p class="any-foot reveal">Don't see it here? <a href="#contact">Ask us anyway</a>. If it can run on a screen, we can build it.</p>
+      </div>
+    </section>
+
     <!-- ── Process ──────────────────────────────────────────────────── -->
     <section class="section wrap" id="process">
       <div class="sec-head">
@@ -193,6 +262,8 @@
     <section class="section wrap" id="contact">
       <div class="cta-panel reveal" data-tilt data-tilt-max="4">
         <div class="cta-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="cta-3d l" data-3d="knot" aria-hidden="true"></div>
+        <div class="cta-3d r" data-3d="gem" aria-hidden="true"></div>
         <p class="kicker">Start a project</p>
         <h2>Have an idea? <span class="grad">Let's build it.</span></h2>
         <p class="sec-sub">Tell us what you want to build. We'll reply with how we'd approach it, a timeline and next steps.</p>
@@ -213,7 +284,7 @@
     <div class="wrap footer-grid">
       <div>
         <a class="logo" href="#top"><img src="/covenx-icon.png" alt="" width="36" height="36"><span class="logo-txt">CovenX<small>Solutions</small></span></a>
-        <p class="footer-about">A software solutions company building AI products, SaaS platforms and immersive web experiences.</p>
+        <p class="footer-about">A software solutions company building AI products, SaaS platforms, apps and immersive web experiences. Whatever you need, we can make.</p>
       </div>
       <div>
         <p class="footer-title">Products</p>
@@ -222,7 +293,7 @@
       <div>
         <p class="footer-title">Company</p>
         <div class="footer-links">
-          <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a>
+          <a href="#services">Services</a><a href="#work">Work</a><a href="#anything">Solutions</a><a href="#process">Process</a><a href="#contact">Contact</a>
         </div>
       </div>
     </div>
