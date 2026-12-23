@@ -10,10 +10,43 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 // ── 3D hero (loaded on its own so the page is interactive immediately) ──
 let scene = null, world = null, views = null;
-import("./scene.js").then(({ startScene }) => {
-  scene = startScene($("#scene"), { reducedMotion });
+
+// ── loader: real progress (fonts, 3D engine, first frame), 1.8s–4.5s ──
+const loader = $("#loader");
+const ld = { target: 8, shown: 0, done: false, t0: performance.now() };
+function finishLoader() {
+  if (ld.done) return;
+  ld.done = true;
+  ld.target = 100;
+  const wait = Math.max(0, 1800 - (performance.now() - ld.t0)); // let the intro animation finish
+  setTimeout(() => {
+    loader?.classList.add("done");
+    root.classList.remove("is-loading");
+    document.body.classList.add("ready"); // hero headline rises as the loader leaves
+    setTimeout(() => loader?.remove(), 1200);
+  }, wait + 260);
+}
+if (loader) {
+  const bar = $("#ldBar"), pct = $("#ldPct");
+  (function tickLoader() {
+    ld.shown += (ld.target - ld.shown) * 0.12;
+    if (ld.target - ld.shown < 0.5) ld.shown = ld.target;
+    bar.style.transform = `scaleX(${ld.shown / 100})`;
+    pct.textContent = String(Math.round(ld.shown));
+    if (ld.shown < 100) requestAnimationFrame(tickLoader);
+  })();
+  setTimeout(finishLoader, 4500); // never hold the page longer than this
+}
+const bump = (n) => { if (!ld.done) ld.target = Math.min(95, ld.target + n); };
+const fontsReady = (document.fonts?.ready ?? Promise.resolve()).then(() => bump(30));
+const sceneReady = import("./scene.js").then(({ startScene }) => {
+  bump(30);
+  scene = startScene($("#scene"), { reducedMotion }); // renders its first frame before returning
   if (scene) $("#hero").classList.add("has-3d");
-});
+  return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+}).then(() => bump(27)).catch(() => {});
+Promise.all([fontsReady, sceneReady]).then(finishLoader);
+if (!loader) document.body.classList.add("ready");
 // the morphing background field + in-section 3D objects load right after
 const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1200 }) : setTimeout(f, 300));
 idle(() => {
@@ -122,7 +155,7 @@ $("#footerProducts").innerHTML = PROJECTS.map((p) =>
 
 // ── hero headline: words rise in one by one ───────────────────────────
 $$(".hero-title .w").forEach((w, i) => { w.style.setProperty("--i", i); });
-requestAnimationFrame(() => document.body.classList.add("ready"));
+// (body.ready is added when the loader finishes, so the headline animates in view)
 
 // ── reveal on scroll (+ stagger within a group) ───────────────────────
 const io = new IntersectionObserver((entries) => {

@@ -22,6 +22,27 @@
   </script>
 </head>
 <body>
+  <!-- ── Loader: shown until fonts + the 3D scene's first frame are ready ── -->
+  <div id="loader" role="status" aria-live="polite" aria-label="Loading CovenX Solutions">
+    <div class="ld-glow" aria-hidden="true"></div>
+    <div class="ld-core" aria-hidden="true">
+      <i class="r1"></i><i class="r2"></i><i class="r3"></i>
+      <img src="/covenx-icon.png" alt="" width="84" height="84">
+    </div>
+    <div class="ld-word" aria-hidden="true"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">v</span><span style="--i:3">e</span><span style="--i:4">n</span><span style="--i:5">X</span></div>
+    <div class="ld-sub" aria-hidden="true">Solutions · engineering the future</div>
+    <div class="ld-bar" aria-hidden="true"><span id="ldBar"></span></div>
+    <div class="ld-pct" aria-hidden="true"><b id="ldPct">0</b>%</div>
+  </div>
+  <script>
+    document.documentElement.classList.add("is-loading");
+    /* safety net: never keep the loader up if something fails to load */
+    setTimeout(function () {
+      var l = document.getElementById("loader");
+      if (l && !l.classList.contains("done")) { l.classList.add("done"); document.documentElement.classList.remove("is-loading"); document.body.classList.add("ready"); }
+    }, 7000);
+  </script>
+  <noscript><style>#loader { display: none; }</style></noscript>
   <canvas id="world" aria-hidden="true"></canvas>
   <canvas id="views" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
