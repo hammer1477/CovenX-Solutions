@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CovenX Solutions · Software that feels like the future</title>
+  <meta name="description" content="CovenX Solutions is a software solutions company. We design and build AI products, SaaS platforms and immersive 3D web experiences, end to end.">
+  <meta name="theme-color" content="#05060d" data-light="#f3f4fb" data-dark="#05060d">
+  <meta property="og:title" content="CovenX Solutions">
+  <meta property="og:description" content="AI products, SaaS platforms and immersive web experiences, designed and built end to end.">
+  <meta property="og:image" content="/work/concierge-dark.jpg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preload" href="/fonts/BricolageGrotesque-800.woff" as="font" type="font/woff" crossorigin>
+  <!-- set the theme before first paint (no flash): saved choice, else the device setting -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("covenx_site_theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+
+  <!-- ── Nav ───────────────────────────────────────────────────────── -->
+  <header class="nav" id="nav">
+    <div class="nav-in">
+      <a class="logo" href="#top" aria-label="CovenX Solutions home">
+        <img src="/covenx-icon.png" alt="" width="40" height="40">
+        <span class="logo-txt">CovenX<small>Solutions</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact" class="nav-cta-m">Start a project</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light and dark mode">
+          <svg class="t-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="t-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="btn btn-primary magnetic nav-cta" href="#contact"><span>Start a project</span></a>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ── Hero: live 3D scene ─────────────────────────────────────── -->
+    <section class="hero" id="hero">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="hero-fallback" aria-hidden="true"></div>
+      <div class="hero-in">
+        <p class="eyebrow reveal"><span class="pulse"></span>Software solutions company</p>
+        <h1 class="hero-title" aria-label="We engineer software that feels like the future.">
+          <span class="line"><span class="w">We</span> <span class="w">engineer</span></span>
+          <span class="line"><span class="w">software</span> <span class="w">that</span> <span class="w">feels</span></span>
+          <span class="line"><span class="w">like</span> <span class="w">the</span> <span class="w grad">future.</span></span>
+        </h1>
+        <p class="hero-sub reveal">CovenX Solutions designs and builds AI products, SaaS platforms and immersive 3D web experiences. From the first idea to a live product, end to end.</p>
+        <div class="hero-ctas reveal">
+          <a class="btn btn-primary btn-lg magnetic" href="#work"><span>Explore our work</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost btn-lg magnetic" href="#contact"><span>Start a project</span></a>
+        </div>
+        <div class="hero-hint reveal"><span class="mouse"><i></i></span>Drag the X to spin it · scroll to explore</div>
+      </div>
+      <div class="hero-badges" aria-hidden="true">
+        <div class="float-badge b1"><b>AI</b> native</div>
+        <div class="float-badge b2"><b>3D</b> WebGL</div>
+        <div class="float-badge b3"><b>EN</b> · <b>ع</b> bilingual</div>
+      </div>
+    </section>
+
+    <!-- ── Marquee ──────────────────────────────────────────────────── -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>AI assistants</span><i>✦</i><span>SaaS platforms</span><i>✦</i><span>E-commerce</span><i>✦</i><span>3D web experiences</span><i>✦</i><span>Admin dashboards</span><i>✦</i><span>APIs &amp; integrations</span><i>✦</i><span>Bilingual EN / AR</span><i>✦</i>
+        <span>AI assistants</span><i>✦</i><span>SaaS platforms</span><i>✦</i><span>E-commerce</span><i>✦</i><span>3D web experiences</span><i>✦</i><span>Admin dashboards</span><i>✦</i><span>APIs &amp; integrations</span><i>✦</i><span>Bilingual EN / AR</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ── Stats ────────────────────────────────────────────────────── -->
+    <section class="stats wrap">
+      <div class="stat reveal"><b data-count="3">0</b><span>live products shipped</span></div>
+      <div class="stat reveal"><b data-count="2">0</b><span>languages by default: English &amp; Arabic</span></div>
+      <div class="stat reveal"><b data-count="24" data-suffix="/7">0</b><span>AI that answers while you sleep</span></div>
+      <div class="stat reveal"><b data-count="100" data-suffix="%">0</b><span>custom built, never templated</span></div>
+    </section>
+
+    <!-- ── Services ─────────────────────────────────────────────────── -->
+    <section class="section wrap" id="services">
+      <div class="sec-head">
+        <p class="kicker reveal">What we do</p>
+        <h2 class="reveal">Capabilities that <span class="grad">ship</span>.</h2>
+        <p class="sec-sub reveal">One team for strategy, design, engineering and launch. We build products people actually use, then keep them fast, secure and growing.</p>
+      </div>
+      <div class="bento">
+        <article class="tile tilt big reveal" data-tilt>
+          <div class="tile-glow"></div>
+          <div class="tile-ico"><svg viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg></div>
+          <h3>AI &amp; LLM products</h3>
+          <p>Assistants that learn from your website and documents, answer in your customers' language, and know when to hand over to a human. Retrieval, embeddings and prompt engineering done properly.</p>
+          <div class="chips"><span>RAG</span><span>Embeddings</span><span>Gemini</span><span>Groq</span></div>
+          <div class="orb" aria-hidden="true"></div>
+        </article>
+        <article class="tile tilt reveal" data-tilt>
+          <div class="tile-glow"></div>
+          <div class="tile-ico"><svg viewBox="0 0 24 24"><path d="M3 5h18v6H3zM3 13h18v6H3z"/><path d="M7 8h.01M7 16h.01"/></svg></div>
+          <h3>SaaS platforms</h3>
+          <p>Multi-tenant products with strict data isolation, keys, roles and billing-ready foundations.</p>
+        </article>
+        <article class="tile tilt reveal" data-tilt>
+          <div class="tile-glow"></div>
+          <div class="tile-ico"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+          <h3>E-commerce</h3>
+          <p>Storefronts with real checkout, order APIs and admin, designed to feel premium.</p>
+        </article>
+        <article class="tile tilt reveal" data-tilt>
+          <div class="tile-glow"></div>
+          <div class="tile-ico"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></div>
+          <h3>Immersive 3D web</h3>
+          <p>Real-time WebGL scenes, interactive products and motion that makes a brand unforgettable.</p>
+        </article>
+        <article class="tile tilt reveal" data-tilt>
+          <div class="tile-glow"></div>
+          <div class="tile-ico"><svg viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></div>
+          <h3>Dashboards &amp; consoles</h3>
+          <p>Admin portals and owner consoles that make running the business effortless, even from a phone.</p>
+        </article>
+        <article class="tile tilt wide reveal" data-tilt>
+          <div class="tile-glow"></div>
+          <div class="tile-ico"><svg viewBox="0 0 24 24"><path d="M18 16l4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/></svg></div>
+          <h3>APIs, integrations &amp; automation</h3>
+          <p>Clean REST APIs, webhooks and service-to-service links, so your tools talk to each other. Our products already do: the Concierge's orders add-on writes straight into the Boutique's orders system.</p>
+          <div class="chips"><span>REST</span><span>Webhooks</span><span>Postgres</span><span>Vercel</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── Work ─────────────────────────────────────────────────────── -->
+    <section class="section work" id="work">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker reveal">Selected work</p>
+          <h2 class="reveal">Products we built. <span class="grad">Live today.</span></h2>
+          <p class="sec-sub reveal">Three very different products, all designed and engineered in house. Hover to look closer, then open them for real.</p>
+        </div>
+        <div id="projects" class="projects"></div>
+      </div>
+    </section>
+
+    <!-- ── Process ──────────────────────────────────────────────────── -->
+    <section class="section wrap" id="process">
+      <div class="sec-head">
+        <p class="kicker reveal">How we work</p>
+        <h2 class="reveal">From idea to <span class="grad">live</span>, in four moves.</h2>
+      </div>
+      <div class="process">
+        <svg class="process-line" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true"><path id="processPath" d="M0 4 H1000"/></svg>
+        <div class="step reveal"><span class="step-n">01</span><h3>Discover</h3><p>We learn your business, your customers and what success looks like, then shape the product around it.</p></div>
+        <div class="step reveal"><span class="step-n">02</span><h3>Design</h3><p>Interfaces, motion and brand that feel crafted, in light and dark, on every screen size.</p></div>
+        <div class="step reveal"><span class="step-n">03</span><h3>Build</h3><p>Modern, typed, tested engineering. Secure by default, fast everywhere, easy to change.</p></div>
+        <div class="step reveal"><span class="step-n">04</span><h3>Launch &amp; grow</h3><p>We ship it live, watch it work, and keep improving it with you after launch.</p></div>
+      </div>
+    </section>
+
+    <!-- ── Stack: draggable 3D sphere of technologies ───────────────── -->
+    <section class="section stack-sec" id="stack">
+      <div class="wrap stack-grid">
+        <div class="sec-head left">
+          <p class="kicker reveal">Our stack</p>
+          <h2 class="reveal">Modern tools, <span class="grad">mastered</span>.</h2>
+          <p class="sec-sub reveal">We pick proven, modern technology and use it deeply: typed end to end, AI where it adds real value, and infrastructure that scales without drama.</p>
+          <p class="hint reveal">Drag the sphere to spin it.</p>
+        </div>
+        <div class="sphere-wrap reveal">
+          <div class="sphere" id="sphere" aria-label="Technologies we use"></div>
+          <div class="sphere-core" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Contact ──────────────────────────────────────────────────── -->
+    <section class="section wrap" id="contact">
+      <div class="cta-panel reveal" data-tilt data-tilt-max="4">
+        <div class="cta-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="kicker">Start a project</p>
+        <h2>Have an idea? <span class="grad">Let's build it.</span></h2>
+        <p class="sec-sub">Tell us what you want to build. We'll reply with how we'd approach it, a timeline and next steps.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg magnetic" href="mailto:nadimnassar98@gmail.com?subject=New%20project%20with%20CovenX"><span>Email us</span>
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+          <a class="btn btn-ghost btn-lg magnetic" href="https://wa.me/201558044619" target="_blank" rel="noopener"><span>WhatsApp us</span></a>
+        </div>
+        <div class="contact-lines">
+          <a href="mailto:nadimnassar98@gmail.com">nadimnassar98@gmail.com</a>
+          <a href="tel:+201558044619">+20 155 804 4619</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="logo" href="#top"><img src="/covenx-icon.png" alt="" width="36" height="36"><span class="logo-txt">CovenX<small>Solutions</small></span></a>
+        <p class="footer-about">A software solutions company building AI products, SaaS platforms and immersive web experiences.</p>
+      </div>
+      <div>
+        <p class="footer-title">Products</p>
+        <div class="footer-links" id="footerProducts"></div>
+      </div>
+      <div>
+        <p class="footer-title">Company</p>
+        <div class="footer-links">
+          <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© <span id="year">2026</span> CovenX Solutions. All rights reserved.</span>
+      <a href="#top" class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg></a>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
