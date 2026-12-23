@@ -49,7 +49,7 @@ export const PROJECTS = [
     type: "E-commerce · 3D",
     tagline: "Luxury e-commerce for an Alexandria chocolatier.",
     description:
-      "A premium storefront that feels like walking into the shop. Visitors drag, rotate and unwrap a real-time 3D chocolate bar, build their own gift box and order in English or Arabic. Behind it, an orders API and admin panel run the business, and the AI Concierge can place orders into it directly.",
+      "A premium storefront that feels like walking into the shop. Visitors drag, rotate and unwrap a real-time 3D chocolate bar, build their own gift box and order in English or Arabic. Behind it, an orders API and admin panel run the business.",
     features: [
       "Interactive 3D chocolate bar: drag, rotate, unwrap",
       "Build-your-own box and curated gifting",
