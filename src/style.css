@@ -221,7 +221,7 @@ h1, h2, h3 { font-family: "Bricolage", "DM Sans", sans-serif; letter-spacing: -.
 .tile:hover::before { opacity: 1; }
 .tile.big { grid-column: span 2; grid-row: span 2; min-height: 500px; display: flex; flex-direction: column; justify-content: flex-end;
   background: radial-gradient(600px 400px at 70% 20%, color-mix(in srgb, var(--violet) 22%, transparent), transparent 70%), var(--surface); }
-.tile.wide { grid-column: span 2; }
+.tile.wide, .tile.span2 { grid-column: span 2; }
 .tile-ico { width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 22px; color: #fff;
   background: var(--grad-btn); box-shadow: 0 14px 30px -12px rgba(79,123,255,.8); transform: translateZ(40px); }
 .tile-ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -237,7 +237,7 @@ h1, h2, h3 { font-family: "Bricolage", "DM Sans", sans-serif; letter-spacing: -.
 @keyframes orb { 50% { transform: translateZ(60px) translateY(-16px) scale(1.04); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (max-width: 1000px) { .bento { grid-template-columns: repeat(2, 1fr); } .tile.big { min-height: 420px; } }
-@media (max-width: 620px) { .bento { grid-template-columns: 1fr; } .tile.big, .tile.wide { grid-column: auto; grid-row: auto; } .orb { width: 140px; height: 140px; } }
+@media (max-width: 620px) { .bento { grid-template-columns: 1fr; } .tile.big, .tile.wide, .tile.span2 { grid-column: auto; grid-row: auto; } .orb { width: 140px; height: 140px; } }
 
 /* ── work ────────────────────────────────────────────────────────────── */
 .projects { display: flex; flex-direction: column; gap: clamp(90px, 12vw, 170px); }
