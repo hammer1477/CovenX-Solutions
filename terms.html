@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of use · CovenX Solutions</title>
+  <meta name="description" content="The terms for using the CovenX Solutions website.">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("covenx_site_theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body class="legal-page">
+  <header class="legal-top">
+    <a class="logo" href="/"><img src="/covenx-icon.png" alt="" width="40" height="40"><span class="logo-txt">CovenX<small>Solutions</small></span></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light and dark mode">
+      <svg class="t-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="t-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </header>
+  <main class="legal">
+    <h1>Terms of use</h1>
+    <p class="updated">Last updated: 30 December 2026</p>
+    <p>These terms cover your use of this website. By using it, you agree to them.</p>
+
+    <h2>About this website</h2>
+    <p>This website presents CovenX Solutions, our services and products we have built. Its content is general information. It is not a binding offer: every project is agreed separately in writing, including its scope, price, timeline and who owns what is built.</p>
+
+    <h2>Our content</h2>
+    <p>The CovenX name and logo, and this website's design, text, graphics, 3D scenes and code, belong to CovenX Solutions. You may view and share links to the site, but you may not copy or reuse its design, code or content for commercial purposes without our written permission. Names of third-party technologies mentioned on the site are trademarks of their owners and are used only to describe the tools we work with.</p>
+
+    <h2>Links to other sites</h2>
+    <p>The site links to our live products and to services such as WhatsApp. Those sites have their own terms and privacy policies, and we are not responsible for content or services we do not control.</p>
+
+    <h2>Acceptable use</h2>
+    <p>Please do not try to disrupt the site, access it in ways that put unreasonable load on it, or use it for anything unlawful.</p>
+
+    <h2>No warranty</h2>
+    <p>We work to keep the site accurate and available, but it is provided "as is", without guarantees that it will always be available, error-free or complete. To the extent the law allows, we are not liable for losses arising from your use of the website itself. This does not affect any rights you have under a written agreement with us.</p>
+
+    <h2>Changes</h2>
+    <p>We may update these terms from time to time. The date at the top shows when they last changed.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about these terms: <a href="mailto:nadimnassar98@gmail.com">nadimnassar98@gmail.com</a> or <a href="tel:+201558044619">+20 155 804 4619</a>.</p>
+  </main>
+  <footer class="footer" style="margin-top:0">
+    <div class="wrap footer-bottom">
+      <span>© <span class="year">2026</span> CovenX Solutions. All rights reserved.</span>
+      <nav class="legal-links" aria-label="Legal"><a href="/">Home</a><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of use</a></nav>
+    </div>
+  </footer>
+  <script type="module" src="/src/legal.js"></script>
+</body>
+</html>

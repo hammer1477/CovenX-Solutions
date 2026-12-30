@@ -49,7 +49,19 @@ Promise.all([fontsReady, sceneReady]).then(finishLoader);
 if (!loader) document.body.classList.add("ready");
 // the morphing background field + in-section 3D objects load right after
 const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1200 }) : setTimeout(f, 300));
-idle(() => {
+// …but only once the visitor starts scrolling: both are invisible while the
+// hero fills the screen, so phones don't pay for them on first load
+let layersStarted = false;
+function startLayers() {
+  if (layersStarted) return;
+  layersStarted = true;
+  removeEventListener("scroll", onFirstScroll);
+  idle(loadLayers);
+}
+const onFirstScroll = () => startLayers();
+if (scrollY > 0 || location.hash) startLayers();
+else addEventListener("scroll", onFirstScroll, { passive: true });
+function loadLayers() {
   import("./world.js").then(({ startWorld }) => {
     const sections = ["stats", "services", "work", "anything", "process", "stack", "contact"].map((id) => document.getElementById(id)).filter(Boolean);
     world = startWorld($("#world"), { reducedMotion, sections });
@@ -59,7 +71,7 @@ idle(() => {
     views = startViews($("#views"), { reducedMotion });
     if (views) root.classList.add("has-views");
   });
-});
+}
 
 // ── theme ─────────────────────────────────────────────────────────────
 function setTheme(t, save = true) {
@@ -318,7 +330,8 @@ if (rotWord) {
   if (!reducedMotion) setInterval(() => { if (!document.hidden) next(); }, 2400);
 }
 
-// ── idea box: sends the visitor's idea by email or WhatsApp ───────────
+// ── idea box: hands the idea to the inquiry form (or straight to WhatsApp) ──
+const WA = "201558044619", MAIL = "nadimnassar98@gmail.com";
 const ideaForm = $("#ideaForm");
 if (ideaForm) {
   ideaForm.addEventListener("submit", (e) => {
@@ -330,11 +343,52 @@ if (ideaForm) {
       ideaForm.classList.remove("shake"); void ideaForm.offsetWidth; ideaForm.classList.add("shake");
       return;
     }
-    const msg = `Hi CovenX! I'd like to build: ${idea}`;
     if (e.submitter?.dataset.via === "whatsapp") {
-      window.open(`https://wa.me/201558044619?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(`Hi CovenX! I'd like to build: ${idea}`)}`, "_blank", "noopener");
+      return;
+    }
+    const inq = $("#inquiry");
+    if (inq) {
+      inq.details.value = idea;
+      $("#contact").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      setTimeout(() => inq.name.focus({ preventScroll: true }), reducedMotion ? 0 : 700);
+    }
+  });
+}
+
+// ── project inquiry: a structured message by email or WhatsApp ────────
+const inquiry = $("#inquiry");
+if (inquiry) {
+  inquiry.addEventListener("input", (e) => e.target.removeAttribute?.("aria-invalid"));
+  inquiry.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = inquiry, err = $("#inqError");
+    const v = (n) => f[n].value.trim();
+    const missing = ["name", "contact", "type", "details"].filter((n) => !v(n));
+    ["name", "contact", "type", "details"].forEach((n) => f[n].toggleAttribute("aria-invalid", missing.includes(n)));
+    if (missing.length) {
+      err.hidden = false;
+      f[missing[0]].focus();
+      return;
+    }
+    err.hidden = true;
+    const lines = [
+      "New project inquiry for CovenX",
+      "",
+      `Name: ${v("name")}`,
+      `Contact: ${v("contact")}`,
+      `Project type: ${v("type")}`,
+      `Timeline: ${v("timeline") || "Not specified"}`,
+      `Budget: ${v("budget") || "Not specified"}`,
+      "",
+      "Project details:",
+      v("details"),
+    ];
+    const msg = lines.join("\n");
+    if (e.submitter?.dataset.via === "whatsapp") {
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     } else {
-      location.href = `mailto:nadimnassar98@gmail.com?subject=${encodeURIComponent("New idea for CovenX")}&body=${encodeURIComponent(msg)}`;
+      location.href = `mailto:${MAIL}?subject=${encodeURIComponent(`Project inquiry: ${v("type")}`)}&body=${encodeURIComponent(msg)}`;
     }
   });
 }
