@@ -116,7 +116,7 @@ const activeIO = new IntersectionObserver((entries) => {
     $$("a", navLinks).forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
   });
 }, { rootMargin: "-45% 0px -50% 0px" });
-["services", "work", "anything", "process", "stack", "contact"].forEach((id) => {
+["services", "work", "anything", "about", "process", "stack", "contact"].forEach((id) => {
   const el = document.getElementById(id);
   if (el) activeIO.observe(el);
 });
@@ -266,8 +266,8 @@ if (finePointer && !reducedMotion) {
 
 // ── tech sphere: tags on a Fibonacci sphere, drag to spin ─────────────
 const TECH = ["TypeScript", "JavaScript", "Node.js", "Next.js", "React", "Three.js", "WebGL", "PostgreSQL", "pgvector", "Supabase",
-  "Vercel", "Gemini", "Groq", "LLMs", "RAG", "Embeddings", "Tailwind", "Express", "REST APIs", "Webhooks", "i18n · RTL", "Playwright", "Vite", "CSS 3D",
-  "Stripe", "shadcn/ui", "Neon", "Sharp", "Satori", "OpenAI SDK", "Git & GitHub", "ESLint", "Turbopack", "PGlite", "PDF extraction", "Web crawling", "Electron", "Tauri"];
+  "Vercel", "Gemini", "Groq", "OpenAI SDK", "LLMs", "RAG", "Embeddings", "Tailwind", "Express", "REST APIs", "Stripe", "shadcn/ui",
+  "Neon", "Playwright", "Vite", "Git & GitHub", "i18n · RTL", "Electron", "Tauri"];
 const sphere = $("#sphere");
 if (sphere) {
   sphere.innerHTML = TECH.map((t) => `<span class="tag">${esc(t)}</span>`).join("");
