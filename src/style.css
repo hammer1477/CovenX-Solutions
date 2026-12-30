@@ -527,7 +527,7 @@ main { overflow-x: clip; }
 .avatar::before { content: ""; position: absolute; inset: -12px; border-radius: 44px; border: 1px dashed color-mix(in srgb, var(--violet) 55%, transparent); animation: spin 24s linear infinite; }
 .avatar span { font: 800 46px/1 "Bricolage", sans-serif; letter-spacing: -.04em; color: #fff; transform: rotate(6deg); }
 .about-card h3 { font-size: 32px; font-weight: 800; transform: translateZ(30px); }
-.about-role { margin: 8px 0 20px; color: var(--ink-3); font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.about-role { margin: 8px 0 26px; color: var(--ink-3); font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .about-roles { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 10px; transform: translateZ(20px); }
 .about-roles li { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 11px 16px; border-radius: 14px; font-weight: 600; font-size: 15px;
   border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); }
@@ -535,9 +535,9 @@ main { overflow-x: clip; }
 .about-links { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .about-copy h2 { font-size: clamp(36px, 5vw, 64px); font-weight: 800; letter-spacing: -.045em; }
 .about-points { display: grid; gap: 12px; margin-top: 30px; }
-.ap { display: grid; grid-template-columns: 130px 1fr; gap: 16px; align-items: baseline; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--line);
+.ap { display: grid; grid-template-columns: 158px 1fr; gap: 16px; align-items: baseline; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--line);
   background: var(--surface); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.ap b { font: 800 19px/1.2 "Bricolage", sans-serif; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ap b { white-space: nowrap; font: 800 19px/1.2 "Bricolage", sans-serif; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ap span { color: var(--ink-2); font-size: 15.5px; }
 @media (max-width: 900px) { .about { grid-template-columns: 1fr; } .about-card { max-width: 460px; margin: 0 auto; width: 100%; } }
 @media (max-width: 520px) { .ap { grid-template-columns: 1fr; gap: 4px; } }
